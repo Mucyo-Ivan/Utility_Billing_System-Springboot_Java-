@@ -1,0 +1,9 @@
+package com.example.project.exception;
+
+// Thrown when a unique resource already exists; mapped to HTTP 409.
+public class DuplicateResourceException extends RuntimeException {
+
+	public DuplicateResourceException(String message) {
+		super(message);
+	}
+}

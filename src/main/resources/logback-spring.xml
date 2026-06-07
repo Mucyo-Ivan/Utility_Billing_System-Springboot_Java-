@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- Reuse Spring Boot's sensible defaults (colors, levels, etc.) -->
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+    <!--
+        Console appender with a structured pattern that surfaces the correlation
+        id (traceId) populated by RequestLoggingFilter via MDC. Falls back to a
+        dash when no request is in scope (startup, scheduled tasks, etc.).
+    -->
+    <property name="LOG_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} %5p [${spring.application.name:-app}] [%X{traceId:--}] [%t] %clr(%-40.40logger{39}){cyan} : %m%n%wEx"/>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
+    <!-- Application logs at DEBUG during development; tune per environment. -->
+    <logger name="com.example.project" level="DEBUG"/>
+</configuration>
